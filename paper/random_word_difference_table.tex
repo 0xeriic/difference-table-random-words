@@ -1,0 +1,413 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Aq}{\mathcal{A}_q}
+
+\title[The difference table of a random word over a fixed alphabet]{Zeros in the difference table of a random word over a fixed alphabet: exponential anticoncentration, a central limit theorem and the large-alphabet limit}
+\author{Eric Andrei Pupaza Mateica}
+\address{Escuela de Ingenier\'ia y Arquitectura (EINA), Universidad de Zaragoza, Spain}
+\thanks{ORCID: 0009-0002-7693-8196}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $X_0,X_1,\dots$ be independent and uniformly distributed on the alphabet $\{0,1,\dots,q-1\}$, with $q\ge 2$ fixed, and let $Z_n$ be the number of zero entries in the rows $k\ge 1$ of the table of finite differences of the word $X_0\cdots X_{n-1}$. For uniformly random permutations of $\{1,\dots,n\}$ the corresponding count converges to a Poisson law with mean $\Lambda=1.1234315\ldots$; over a fixed alphabet the behaviour is different, and $Z_n$ grows linearly. We prove that $Z_n/n\to\mu_q$ almost surely, where $\mu_q=\sum_{k\ge1}\PP(\Delta^k X_0=0)$, that $\Var Z_n=\sigma_q^2 n+O(1)$, and that $(Z_n-\E Z_n)/\sqrt n$ is asymptotically normal. The main tool is an anticoncentration bound which is exponential in the order: $\PP(\Delta^kX_0=t)\le q^{-1-\lfloor (k+1)/(q+1)\rfloor}$ for every integer $t$. For $q=2$ it improves exponentially the general upper bounds previously known for the number of solutions of the problem of bisecting binomial coefficients. We show that $\Delta^k$ vanishes on all windows that are symmetric (for odd $k$) or point-symmetric (for even $k$) about their centre, which gives the exponential lower bound $q^{-(k+1)/2}$ for odd $k$, and that prime-power orders produce an exact reduction formula. Finally we connect the two regimes: as $q\to\infty$, both $q\mu_q$ and $q\sigma_q^2$ converge to $1+\Lambda$. We give numerical values of $\mu_q$ and $\sigma_q^2$ and state several conjectures, among them $q\mu_q=1+\Lambda+O(q^{-2})$ and an exact formula for the exponential rate of $\PP(\Delta^kX_0=0)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Background}
+For a finite sequence $x=(x_0,\dots,x_{n-1})$ of integers, the $k$-th forward difference at position $i$ is
+\[
+\Delta^k_i x=\sum_{j=0}^{k}(-1)^{k-j}\binom{k}{j}x_{i+j},\qquad 0\le i\le n-1-k .
+\]
+The difference table of $x$ consists of the rows $(\Delta^k_i x)_{0\le i\le n-1-k}$, $k=0,1,\dots,n-1$. In \cite{P} it was shown that if $x$ is a uniformly random permutation of $\{1,\dots,n\}$, the number of zero entries of the table converges in total variation to a Poisson distribution with mean
+\[
+\Lambda=\sum_{k\ge2}f_k=1.1234315195\ldots,
+\]
+where $f_k$ is the value at $0$ of the (continuous) density of $\sum_{j=0}^k(-1)^j\binom kj U_j$, with $U_0,\dots,U_k$ independent and uniform on $[0,1]$. In that setting the alphabet grows with the length of the word, and for each fixed order $k\ge2$ an entry of row $k$ vanishes with probability of order $1/n$.
+
+In this paper we fix the alphabet. Throughout, $q\ge2$ is an integer, $\Aq=\{0,1,\dots,q-1\}$, and $X=(X_i)_{i\ge0}$ is a sequence of independent random variables, uniform on $\Aq$. We write $\Delta^k_i=\Delta^k_iX$ and
+\[
+Z_n=\#\{(k,i):\ k\ge1,\ i\ge0,\ i+k\le n-1,\ \Delta^k_i=0\},
+\]
+the number of zeros in the rows $k\ge1$ of the difference table of the word $X_0X_1\cdots X_{n-1}$. Let
+\[
+p_k(q)=\PP(\Delta^k_0=0)=\frac{N_k(q)}{q^{k+1}},\qquad N_k(q)=\#\Big\{x\in\Aq^{k+1}:\ \sum_{j=0}^k(-1)^{k-j}\tbinom kj x_j=0\Big\}.
+\]
+The numbers $N_k(q)$ are tabulated in the OEIS: $N_k(2)$ is A200147$(k+1)$, $N_k(3)$ is A200148$(k+1)$ and the whole array is A200154, where it is also observed that $N_k(q)=L_{P_k}(q-1)$ for the Ehrhart quasi-polynomial $L_{P_k}$ of a rational polytope $P_k$ \cite{OEIS}. For $q=2$ the equation $\sum_j(-1)^j\binom kj x_j=0$, $x_j\in\{0,1\}$, is equivalent (through $\delta_j=(-1)^j(2x_j-1)$) to the problem of \emph{bisecting binomial coefficients}, $\sum_j\delta_j\binom kj=0$ with $\delta_j\in\{\pm1\}$, studied by Ionascu, Martinsen and St\u{a}nic\u{a} \cite{IMS} and Ionascu \cite{I}. They describe the $2^{(k+1)/2}$ ``trivial'' solutions for odd $k$, the infinite family $k\equiv2\pmod 6$, $k\ge8$, of nontrivial solutions, the fact that only the two trivial solutions exist when $k+1$ is an odd prime, several further families, the integral formula $N_k(2)=2^{k+1}\int_0^1\prod_j\cos(\pi\binom kj s)\,ds$, and the upper bounds $N_k(2)\le 2^{k+2}/k$ and $N_{k}(2)\le (2\binom{2k+1}{k+1})^{1/2}$.
+
+To our knowledge the probabilistic questions considered here (the behaviour of $Z_n$, alphabets $q\ge3$, the exponential decay of $p_k(q)$ in $k$, and the passage from a fixed to a growing alphabet) have not been studied before.
+
+\subsection{Main results}
+Put $\rho_q(k)=1+\lfloor (k+1)/(q+1)\rfloor$.
+
+\begin{theorem}[Exponential anticoncentration]\label{thm:anti}
+For all $q\ge2$, $k\ge1$ and $t\in\Z$,
+\[
+\PP(\Delta^k_0=t)\le q^{-\rho_q(k)}.
+\]
+In particular $N_k(2)\le 2^{\,k-\lfloor (k+1)/3\rfloor}$.
+\end{theorem}
+
+The bound for $q=2$ improves the general upper bounds of \cite{IMS} quoted above by an exponential factor (for special values of $k$, such as $k+1$ prime, much more precise information is known \cite{IMS,I}); for $k=2^m$ it also improves, for large $m$, the bound $0.3258\cdot 2^{3k/4-2^{(m-3)/2}}$ of \cite[Thm.~7]{IMS}, since $2/3<3/4$.
+
+\begin{proposition}[Symmetric windows]\label{prop:sym}
+Let $k\ge1$ and $x\in\Z^{k+1}$.
+\begin{enumerate}
+\item If $k$ is odd and $x_{k-j}=x_j$ for all $j$, then $\Delta^k_0x=0$.
+\item If $k$ is even and $x_j+x_{k-j}=2x_{k/2}$ for all $j$, then $\Delta^k_0x=0$.
+\end{enumerate}
+Consequently $p_k(q)\ge q^{-(k+1)/2}$ for odd $k$, and for even $k$
+\[
+p_k(q)\ \ge\ q^{-k-1}\sum_{v=0}^{q-1}\bigl(\min(2v,2q-2-2v)+1\bigr)^{k/2}\ \ge\
+\begin{cases} q^{-k/2-1}, & q\text{ odd},\\ 2(q-1)^{k/2}q^{-k-1}, & q\text{ even}.\end{cases}
+\]
+\end{proposition}
+
+For $q=2$ and odd $k$, part (1) gives exactly the trivial solutions of \cite{IMS}. Together, Theorem~\ref{thm:anti} and Proposition~\ref{prop:sym} show that, for odd $k$,
+\[
+\frac{k+1}{q+1}-1\ \le\ -\log_q p_k(q)\ \le\ \frac{k+1}{2}.
+\]
+
+\begin{theorem}[Law of large numbers and central limit theorem]\label{thm:lln}
+Let $\mu_q=\sum_{k\ge1}p_k(q)$ and $\nu_q=\sum_{k\ge1}k\,p_k(q)$; both series converge.
+\begin{enumerate}
+\item $\E Z_n=\mu_q n-\nu_q+\varepsilon_n$ with $0\le\varepsilon_n\le\sum_{k\ge n}k\,p_k(q)$, so $\varepsilon_n$ decays exponentially.
+\item $Z_n/n\to\mu_q$ almost surely and in $L^1$.
+\item The series $\sigma_q^2=\sum_{k,k'\ge1}\sum_{d\in\Z}\Cov\bigl(\mathbf 1\{\Delta^k_0=0\},\mathbf 1\{\Delta^{k'}_d=0\}\bigr)$ (for a two-sided i.i.d.\ sequence) converges absolutely, $\Var Z_n=\sigma_q^2n+O(1)$, and
+\[
+\frac{Z_n-\E Z_n}{\sqrt n}\ \xrightarrow{d}\ \mathcal N(0,\sigma_q^2).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Large-alphabet limit]\label{thm:large}
+As $q\to\infty$,
+\[
+q\,\mu_q\ \longrightarrow\ 1+\Lambda\qquad\text{and}\qquad q\,\sigma_q^2\ \longrightarrow\ 1+\Lambda .
+\]
+In particular $\sigma_q^2>0$ for all sufficiently large $q$.
+\end{theorem}
+
+The constant $1+\Lambda$ is natural: row $1$ contributes $q\,p_1(q)=1$, and row $k\ge2$ contributes $q\,p_k(q)\to f_k$. The second limit says that, for large alphabets, the zeros of the table become asymptotically uncorrelated, as for a Poisson process of intensity $(1+\Lambda)/q$ per letter. For words of length $n$ over the alphabet $\{1,\dots,n\}$ one expects, by adapting the method of \cite{P} (where independence on disjoint windows replaces the sampling without replacement of permutations), a Poisson limit with mean $1+\Lambda$; we do not prove this here.
+
+\begin{proposition}[Prime-power orders]\label{prop:prime}
+Let $k=p^a$ with $p$ an odd prime and $a\ge1$, and suppose $q\le p$. Then
+\[
+p_k(q)=\frac1q\,\PP\Bigl(\sum_{0<j<k}\frac{(-1)^{k-j}}{p}\binom kj X_j=0\Bigr).
+\]
+\end{proposition}
+
+Proposition~\ref{prop:prime} explains the visible peaks of $p_k(q)$ at prime powers $k$: the reduced sum has the same shape as $\Delta^k_0$ with coefficients divided by $p$, so heuristically its point probabilities are about $p$ times larger and $q\,p_k(q)/f_k\approx p/q$ in the generic regime (see Section~\ref{sec:num}).
+
+\subsection{Conjectures}
+The numerical data of Section~\ref{sec:num} support the following statements.
+
+\begin{conjecture}\label{conj:rate}
+For every fixed $q\ge2$,
+\[
+\lim_{\substack{k\to\infty\\ k\ \mathrm{odd}}}\ -\frac1k\log_q p_k(q)=\min\Bigl\{\frac12,\ \log_q 2\Bigr\}.
+\]
+For odd $q$ the same holds along even $k$.
+\end{conjecture}
+
+Conjecture~\ref{conj:rate} describes a competition between two mechanisms: the symmetric windows of Proposition~\ref{prop:sym}, of probability about $q^{-k/2}$, and the ``generic'' solutions, whose probability is of the order of the local central limit prediction $\asymp 2^{-k}k^{1/4}/q$ (the standard deviation of $\Delta^k_0$ is $((q^2-1)/12)^{1/2}\binom{2k}{k}^{1/2}$). The first dominates for $q\le3$, the second for $q\ge5$, and $q=4$ is the crossover.
+
+\begin{conjecture}\label{conj:rate2}
+$q\mu_q=1+\Lambda+O(q^{-2})$ as $q\to\infty$. Moreover $\sigma_q^2/\mu_q=1+\tau/q+o(1/q)$ for a constant $\tau\approx3.0$.
+\end{conjecture}
+
+\subsection{Organisation}
+Section~\ref{sec:anti} proves Theorem~\ref{thm:anti} and two further bounds used later. Section~\ref{sec:struct} proves Propositions~\ref{prop:sym} and~\ref{prop:prime}. Section~\ref{sec:lln} proves Theorem~\ref{thm:lln} and Section~\ref{sec:large} proves Theorem~\ref{thm:large}. Section~\ref{sec:num} contains the numerical results and Section~\ref{sec:open} lists open problems.
+
+\section{Anticoncentration}\label{sec:anti}
+
+We write $c_{k,j}=(-1)^{k-j}\binom kj$, so that $\Delta^k_i=\sum_{j=0}^kc_{k,j}X_{i+j}$, and $m_k=\lfloor k/2\rfloor$.
+
+\begin{lemma}[Superincreasing chains]\label{lem:chain}
+Let $a_1,\dots,a_r$ be nonzero integers such that $|a_s|>(q-1)\sum_{u<s}|a_u|$ for $s=2,\dots,r$. Then the map $y\mapsto\sum_{s=1}^ra_sy_s$ is injective on $\Aq^r$.
+\end{lemma}
+
+\begin{proof}
+Let $y\ne y'$ in $\Aq^r$ have the same image and let $s$ be the largest index with $y_s\ne y'_s$. Then $|a_s(y_s-y'_s)|\ge|a_s|$, while $|\sum_{u<s}a_u(y_u-y'_u)|\le(q-1)\sum_{u<s}|a_u|<|a_s|$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Conditioning]\label{lem:cond}
+Let $J\subseteq\{0,\dots,k\}$ be a set of indices such that the coefficients $(c_{k,j})_{j\in J}$, ordered by increasing absolute value, satisfy the hypothesis of Lemma~\ref{lem:chain}. Then $\PP(\Delta^k_0=t)\le q^{-|J|}$ for every $t\in\Z$.
+\end{lemma}
+
+\begin{proof}
+Condition on $(X_j)_{j\notin J}$. The event $\Delta^k_0=t$ becomes $\sum_{j\in J}c_{k,j}X_j=s$ for a fixed integer $s$. By Lemma~\ref{lem:chain} at most one of the $q^{|J|}$ equally likely values of $(X_j)_{j\in J}$ satisfies it.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:anti}]
+If $k<q$ then $\rho_q(k)=1$ and the claim follows from Lemma~\ref{lem:cond} with $J=\{0\}$. Let $k\ge q$ and $L=\lfloor (k-q)/(q+1)\rfloor+1$, so that $L+1=\rho_q(k)$ and $L\le k$. For $0\le j\le L-1$ we have $j\le (k-q)/(q+1)$, that is $k-j\ge q(j+1)$, hence
+\[
+\binom k{j+1}=\frac{k-j}{j+1}\binom kj\ \ge\ q\binom kj .
+\]
+Take $J=\{0,1,\dots,L\}$. For $1\le s\le L$,
+\[
+(q-1)\sum_{u<s}\binom ku\le (q-1)\binom k{s-1}\sum_{i=0}^{s-1}q^{-i}<q\binom k{s-1}\le\binom ks,
+\]
+so Lemma~\ref{lem:cond} applies and gives $\PP(\Delta^k_0=t)\le q^{-(L+1)}$. Finally $L+1=\lfloor(k-q)/(q+1)\rfloor+2=\lfloor (k+1)/(q+1)\rfloor+1$. For $q=2$, $N_k(2)=2^{k+1}p_k(2)\le 2^{k+1-\rho_2(k)}=2^{k-\lfloor(k+1)/3\rfloor}$.
+\end{proof}
+
+Theorem~\ref{thm:anti} is strong for fixed $q$ but useless when $k$ is small compared with $q$. For the large-alphabet limit we need two bounds that are uniform in $q$.
+
+\begin{lemma}[Two free coordinates]\label{lem:two}
+For $k\ge2$, $q\ge2$ and $t\in\Z$,
+\[
+\PP(\Delta^k_0=t)\le\frac{1}{q\binom k{m_k}}+\frac1{q^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $b=\binom k{m_k}\ge2$ and condition on $X_j$, $j\notin\{0,m_k\}$. The event becomes $\pm X_0\pm bX_{m_k}=s$. Each value of $X_{m_k}$ determines at most one $X_0$, and $X_0\in\Aq$ forces $bX_{m_k}$ into an interval of length $q-1$, which contains at most $(q-1)/b+1$ values of $X_{m_k}$. Hence the conditional probability is at most $((q-1)/b+1)/q^2$.
+\end{proof}
+
+\begin{lemma}[Long chains]\label{lem:long}
+For $k\ge2$, $q\ge2$ and $t\in\Z$, $\PP(\Delta^k_0=t)\le q^{-r}$ with
+\[
+r=r_q(k)=1+\Bigl\lfloor\frac{\log\binom k{m_k}}{\log(2qk)}\Bigr\rfloor .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $T_s=(2qk)^{s-1}$ for $1\le s\le r$, so $T_r\le\binom k{m_k}$, and let $j_s$ be the least $j\le m_k$ with $\binom kj\ge T_s$. Then $j_1=0$. Since $\binom k{j+1}\le k\binom kj$, minimality gives $\binom k{j_s}<kT_s$ for all $s$. In particular $\binom k{j_{s-1}}<kT_{s-1}<T_s$, so $j_s>j_{s-1}$. For $s\ge2$,
+\[
+(q-1)\sum_{u<s}\binom k{j_u}<(q-1)k\sum_{u<s}T_u\le (q-1)k\,T_{s-1}\frac{2qk}{2qk-1}<2qk\,T_{s-1}=T_s\le\binom k{j_s},
+\]
+where we used $(q-1)k\cdot 2qk<2qk(2qk-1)$. Lemma~\ref{lem:cond} with $J=\{j_1,\dots,j_r\}$ concludes.
+\end{proof}
+
+\begin{remark}
+The classical Littlewood--Offord bound of Erd\H{o}s \cite{Erdos} gives only $\PP(\Delta^k_0=t)=O(k^{-1/2})$ for $q=2$. The exponential decay comes from the very rapid growth of $\binom kj$ near the ends of the row.
+\end{remark}
+
+\section{Structured solutions}\label{sec:struct}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sym}]
+We have $c_{k,k-j}=(-1)^{j}\binom kj=(-1)^kc_{k,j}$ and $\sum_jc_{k,j}=(1-1)^k=0$.
+
+(1) If $k$ is odd, $c_{k,k-j}=-c_{k,j}$, so $\sum_jc_{k,j}x_j=\sum_{j<k/2}c_{k,j}(x_j-x_{k-j})=0$ when $x$ is symmetric.
+
+(2) If $k$ is even, $c_{k,k-j}=c_{k,j}$. Writing $h=k/2$,
+\[
+\sum_jc_{k,j}x_j=\sum_{j<h}c_{k,j}(x_j+x_{k-j})+c_{k,h}x_h=x_h\Bigl(2\sum_{j<h}c_{k,j}+c_{k,h}\Bigr)=x_h\sum_{j}c_{k,j}=0 .
+\]
+For the counts: in case (1) the free coordinates are $x_0,\dots,x_{(k-1)/2}$. In case (2), for $x_h=v$ each of the $k/2$ pairs $(x_j,x_{k-j})$ with $x_j+x_{k-j}=2v$ can be chosen in $\min(2v,2q-2-2v)+1$ ways. For odd $q$ the term $v=(q-1)/2$ equals $q^{k/2}$; for even $q$ the terms $v=q/2-1$ and $v=q/2$ equal $(q-1)^{k/2}$ each.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:prime}]
+For $k=p^a$ every $\binom kj$ with $0<j<k$ is divisible by $p$ (Lucas' theorem). Since $k$ is odd, $c_{k,0}=-1$ and $c_{k,k}=1$, so $\Delta^k_0\equiv X_k-X_0\pmod p$. As $|X_k-X_0|\le q-1<p$, the event $\Delta^k_0=0$ forces $X_k=X_0$, and on that event the two end terms cancel. Hence $\{\Delta^k_0=0\}=\{X_k=X_0\}\cap\{\sum_{0<j<k}c_{k,j}X_j=0\}$; the two events are independent, the first has probability $1/q$, and the second is the event in the statement multiplied by $p$.
+\end{proof}
+
+\begin{remark}
+The peaks of $q\,p_k(q)/f_k$ at the primes $k=11,13,17$ for $4\le q\le 10$ (Table~\ref{tab:prime}) are explained by Proposition~\ref{prop:prime}. The gcd of the interior coefficients of row $k$ exceeds $1$ only when $k$ is a prime power, so no analogous exact reduction exists for other $k$.
+\end{remark}
+
+\section{Law of large numbers and central limit theorem}\label{sec:lln}
+
+It is convenient to work with a two-sided sequence $(X_i)_{i\in\Z}$ of i.i.d.\ uniform variables on $\Aq$. For $i\in\Z$ and $k\ge1$ let $A_{i,k}=\{\Delta^k_i=0\}$ and $W_{i,k}=\{i,\dots,i+k\}$ its window. By Theorem~\ref{thm:anti}, $p_k=p_k(q)\le q^{-\rho_q(k)}$ decays exponentially, so $\sum_kk^ap_k^{1/2}<\infty$ for every $a\ge0$. In particular $\mu_q,\nu_q<\infty$.
+
+\begin{lemma}\label{lem:pairs}
+\begin{enumerate}
+\item If $W_{i,k}\cap W_{i',k'}=\emptyset$, the events $A_{i,k}$ and $A_{i',k'}$ are independent.
+\item If $(i,k)\ne(i',k')$, then $\PP(A_{i,k}\cap A_{i',k'})\le\min\{p_k,p_{k'},q^{-2}\}$.
+\item For every $(i,k)$ and $(i',k')$, $|\Cov(\mathbf 1_{A_{i,k}},\mathbf 1_{A_{i',k'}})|\le 2\sqrt{p_kp_{k'}}$, and the covariance vanishes unless the windows intersect, which for fixed $(i,k)$ and $k'$ happens for exactly $k+k'+1$ values of $i'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The events depend on disjoint sets of independent variables.
+(2) The bound by $p_k$ and $p_{k'}$ is trivial. The linear forms $\ell=\sum_jc_{k,j}x_{i+j}$ and $\ell'=\sum_jc_{k',j}x_{i'+j}$ have supports $W_{i,k}$ and $W_{i',k'}$, and their extreme coefficients are $\pm1$. If they were proportional their supports would coincide, so $(i,k)=(i',k')$. Hence they are linearly independent, and there are two coordinates $a,b$ of $W=W_{i,k}\cup W_{i',k'}$ on which the $2\times2$ minor is nonzero. Fixing the other coordinates, at most one value of $(x_a,x_b)$ solves both equations, so $\PP(A_{i,k}\cap A_{i',k'})\le q^{-2}$.
+(3) $|\Cov|\le\PP(A\cap A')+\PP(A)\PP(A')\le 2\min(p_k,p_{k'})\le2\sqrt{p_kp_{k'}}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lln}(1)]
+$\E Z_n=\sum_{k=1}^{n-1}(n-k)p_k=n\mu_q-\nu_q+\sum_{k\ge n}(k-n)p_k$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lln}(2)]
+Let $Y_i=\sum_{k\ge1}\mathbf 1_{A_{i,k}}$; it is finite almost surely because $\E Y_i=\mu_q$. The sequence $(Y_i)_{i\in\Z}$ is obtained from the i.i.d.\ sequence $(X_i)$ by applying a fixed measurable map to its shifts, so it is stationary and ergodic, and Birkhoff's ergodic theorem gives $S_n/n\to\mu_q$ almost surely and in $L^1$, where $S_n=\sum_{i=0}^{n-1}Y_i$. Now $S_n-Z_n=R_n:=\sum_{i=0}^{n-1}\sum_{k\ge n-i}\mathbf 1_{A_{i,k}}\ge0$ and $\E R_n=\sum_{i=0}^{n-1}\sum_{k\ge n-i}p_k\le\nu_q$. This gives convergence in $L^1$ and $\limsup Z_n/n\le\mu_q$ almost surely. For the lower bound fix $\delta>0$ and let $n_m=\lceil(1+\delta)^m\rceil$. By Markov's inequality $\sum_m\PP(R_{n_m}>\delta n_m)\le\sum_m\nu_q/(\delta n_m)<\infty$, so almost surely $Z_{n_m}\ge S_{n_m}-\delta n_m$ for all large $m$. Since $Z_n$ is nondecreasing in $n$, for $n_m\le n<n_{m+1}$ we get $Z_n/n\ge (n_m/n_{m+1})(S_{n_m}/n_m-\delta)$, whence $\liminf Z_n/n\ge(\mu_q-\delta)/(1+\delta)$ almost surely. Let $\delta\downarrow0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lln}(3)]
+Let $s_k=\sum_{k'\ge1}\sum_{d\in\Z}\Cov(\mathbf 1_{A_{0,k}},\mathbf 1_{A_{d,k'}})$. By Lemma~\ref{lem:pairs}(3),
+\[
+\sum_k(1+k)|s_k|\le\sum_{k,k'}(1+k)(k+k'+1)\,2\sqrt{p_kp_{k'}}<\infty,
+\]
+so $\sigma_q^2=\sum_ks_k$ converges absolutely. Let $I_n=\{(i,k):k\ge1,\ i\ge0,\ i+k\le n-1\}$. Then
+\[
+\Var Z_n=\sum_{(i,k)\in I_n}\ \sum_{(i',k')\in I_n}\Cov(\mathbf 1_{A_{i,k}},\mathbf 1_{A_{i',k'}})
+=\sum_{(i,k)\in I_n}s_k\;-\;B_n,
+\]
+where, by stationarity, the first sum uses all $(i',k')\in\Z\times\N$, and $B_n$ is the sum over $(i,k)\in I_n$ and $(i',k')\notin I_n$ with intersecting windows. Such a window $W_{i',k'}$ contains $-1$ or $n$ and meets $\{0,\dots,n-1\}$, so (by Lemma~\ref{lem:pairs}(3)) $|B_n|\le 2\sum_{k,k'}(k'+1)(k+k'+1)\,2\sqrt{p_kp_{k'}}=O(1)$. Moreover $\sum_{(i,k)\in I_n}s_k=\sum_{k<n}(n-k)s_k=n\sigma_q^2-\sum_kks_k+o(1)$. Hence $\Var Z_n=\sigma_q^2n+O(1)$.
+
+For the central limit theorem, fix $K$ and let $Z_n^{(K)}$ count only the zeros of order $k\le K$. Up to at most $K^2$ boundary terms, $Z_n^{(K)}=\sum_{i=0}^{n-1}Y_i^{(K)}$ with $Y_i^{(K)}=\sum_{k\le K}\mathbf 1_{A_{i,k}}$, a bounded stationary sequence which is $K$-dependent (it is a function of $X_i,\dots,X_{i+K}$). By the central limit theorem for $m$-dependent sequences \cite{HR}, $(Z_n^{(K)}-\E Z_n^{(K)})/\sqrt n\to\mathcal N(0,\sigma_{q,K}^2)$, where $\sigma^2_{q,K}$ is defined as $\sigma_q^2$ with $k,k'\le K$. The computation above, applied to $Z_n-Z_n^{(K)}$, shows
+\[
+\limsup_n\frac{\Var(Z_n-Z_n^{(K)})}{n}\le\sum_{\max(k,k')>K}(k+k'+1)\,2\sqrt{p_kp_{k'}}\xrightarrow[K\to\infty]{}0,
+\]
+and $\sigma_{q,K}^2\to\sigma_q^2$. By \cite[Thm.~3.2]{Bil} the claim follows.
+\end{proof}
+
+\begin{remark}
+The proof uses Theorem~\ref{thm:anti} only through $\sum_kk^2\sqrt{p_k}<\infty$. The exact independence of events on disjoint windows, which fails for permutations, is what makes the fixed-alphabet case linear rather than Poissonian.
+\end{remark}
+
+\section{The large-alphabet limit}\label{sec:large}
+
+\begin{lemma}\label{lem:fk}
+For fixed $k\ge2$, $q\,p_k(q)\to f_k$ as $q\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Since $c_{k,k}=1$, the equation $\Delta^k_0=0$ reads $X_k=\varphi(X_0,\dots,X_{k-1})$ with $\varphi(y)=-\sum_{j<k}c_{k,j}y_j$. Hence $q\,p_k(q)=\PP(\varphi(Y)\in[0,q-1])=\PP(\varphi(Y/q)\in[0,1-1/q])$, where $Y$ is uniform on $\Aq^k$. As $q\to\infty$, $Y/q$ converges in distribution to $U$, uniform on $[0,1]^k$, and $\varphi(U)$ has a continuous distribution because $k\ge2$. For $\varepsilon>0$ and $q>1/\varepsilon$, $\PP(\varphi(Y/q)\in[0,1-\varepsilon])\le q\,p_k(q)\le\PP(\varphi(Y/q)\in[0,1])$, and by the portmanteau theorem both bounds converge to $\PP(\varphi(U)\in[0,1-\varepsilon])$ and $\PP(\varphi(U)\in[0,1])$. Finally $\PP(\varphi(U)\in[0,1])=\E\,\mathbf 1_{[0,1]}(\varphi(U))$ is the value at $0$ of the continuous density of $U_k-\varphi(U)=\sum_{j\le k}c_{k,j}U_j$, which is $f_k$ (the density of $(-1)^k\sum_j(-1)^j\binom kjU_j$ coincides with that of $\sum_j(-1)^j\binom kjU_j$ by the symmetry $U_j\mapsto1-U_j$).
+\end{proof}
+
+\begin{lemma}[Uniform tail]\label{lem:tail}
+Let $k^*(q)=\lceil 20\log_2(2q)\rceil$. Then, as $q\to\infty$,
+\[
+\sum_{k>k^*(q)}k^2\,q\,p_k(q)\longrightarrow0 .
+\]
+\end{lemma}
+
+\begin{proof}
+We use Lemma~\ref{lem:long} and $\binom k{m_k}\ge2^k/(k+1)$, so $\log\binom k{m_k}\ge k\log2-\log(k+1)\ge\frac k2\log2$ for $k\ge 10$.
+If $k^*<k\le q$, then $\log(2qk)\le2\log(2q)$ and $\frac k2\log 2\ge 10\log(2q)$, so $r_q(k)\ge 1+5=6$ and $k^2q\,p_k\le k^2q^{-5}$; the sum over these $k$ is at most $q^{-2}$.
+If $k>q$, then $\log(2qk)\le2\log(2k)$ and $r_q(k)-1\ge \lfloor k/(4\log_2(2k))\rfloor=:g(k)$. Hence $k^2q\,p_k\le k^2q^{-g(k)}$. For $q\ge q_0$ every $k>q$ has $g(k)\ge 3$, so $k^2q^{-g(k)}\le q^{-1}k^2 2^{-(g(k)-2)}$, and $\sum_kk^22^{-(g(k)-2)}<\infty$. The sum over $k>q$ is therefore $O(1/q)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:large}]
+\emph{The mean.} $q\,p_1(q)=1$. Fix $K\ge2$. By Lemma~\ref{lem:fk}, $\sum_{k=2}^Kq\,p_k(q)\to\sum_{k=2}^Kf_k$. By Lemma~\ref{lem:two},
+\[
+\sum_{K<k\le k^*(q)}q\,p_k(q)\le\sum_{k>K}\binom k{m_k}^{-1}+\frac{k^*(q)}q,
+\]
+and the sum over $k>k^*(q)$ tends to $0$ by Lemma~\ref{lem:tail}. Hence $\limsup_q|q\mu_q-1-\Lambda|\le 2\sum_{k>K}\binom k{m_k}^{-1}$, using $f_k\le\binom k{m_k}^{-1}$, which follows from Lemmas~\ref{lem:two} and~\ref{lem:fk} by letting $q\to\infty$ (see also \cite[Lemma~3.1(c)]{P}). Let $K\to\infty$.
+
+\emph{The variance.} Separate in $\sigma_q^2$ the terms with $(d,k')=(0,k)$:
+\[
+\sigma_q^2=\sum_{k\ge1}p_k(1-p_k)+\sum_{k\ge1}\ \sum_{(d,k')\ne(0,k)}\Cov(\mathbf 1_{A_{0,k}},\mathbf 1_{A_{d,k'}}).
+\]
+By Lemma~\ref{lem:two} and $p_1=1/q$, $\max_kp_k\le 1/q$ for $q\ge2$, so $q\sum_kp_k^2\le\mu_q\to0$. For the off-diagonal terms, Lemma~\ref{lem:pairs} gives $|\Cov|\le\PP(A\cap A')+p_kp_{k'}\le 2\min\{q^{-2},p_k,p_{k'}\}$, and only $k+k'+1$ values of $d$ contribute. The pairs with $k,k'\le k^*(q)$ contribute at most $q\cdot(k^*)^2(2k^*+1)\cdot2q^{-2}=O((\log q)^3/q)$. The pairs with $\max(k,k')>k^*(q)$ contribute, after multiplication by $q$, at most $2\sum_{k>k^*}\sum_{k'\le k}(2k+1)\,2q\,p_k\le 12\sum_{k>k^*}k^2q\,p_k\to0$ by Lemma~\ref{lem:tail}. Therefore $q\sigma_q^2=q\mu_q+o(1)\to1+\Lambda$.
+\end{proof}
+
+\section{Numerical results}\label{sec:num}
+
+\subsection{Exact counts}
+We computed $N_k(q)$ exactly by a meet-in-the-middle enumeration (the sums over the first $\lceil (k+1)/2\rceil$ coordinates are sorted and matched against the negated sums over the others), for all pairs $(q,k)$ with $q\le32$ and $k\le K(q)$, where $K(q)$ is the value listed in Table~\ref{tab:mu} ($260$ pairs). The values agree with A200147, A200148 and A200154 where these overlap. The constants $f_k$ were computed exactly for $k\le18$; for $k>18$ we used the geometric extrapolation $f_k\approx f_{18}(f_{18}/f_{17})^{k-18}$, which only enters the tail estimates. All $260$ computed values satisfy the bounds of Theorem~\ref{thm:anti} and Proposition~\ref{prop:sym}.
+
+\begin{table}[ht]
+\caption{Numerical values of $\mu_q$ and $\nu_q$: exact sums over $k\le K$ plus, for $q\ge4$, the tail estimated by $\sum_{k>K}f_k/q$ (respectively $\sum_{k>K}kf_k/q$). The estimated tail of $\mu_q$ is below $2\cdot10^{-5}$ for $q\le12$ and below $2\cdot10^{-4}$ for $q\le 32$; for $q=2,3$ it is negligible at the precision shown, and for $q=2$ Theorem~\ref{thm:anti} certifies a truncation error below $2\cdot 10^{-5}$. Here $1+\Lambda=2.1234315\ldots$; for $q=16,20,32$ the last column depends on the tail estimate and is less reliable.}\label{tab:mu}
+\begin{tabular}{rrcccc}
+\toprule
+$q$ & $K$ & $\mu_q$ & $\nu_q$ & $q\mu_q$ & $q^2(q\mu_q-1-\Lambda)$\\
+\midrule
+2 & 50 & 1.3424950 & 3.96938 & 2.684990 & 2.246\\
+3 & 31 & 0.8048943 & 2.00535 & 2.414683 & 2.621\\
+4 & 25 & 0.5569629 & 1.26696 & 2.227851 & 1.671\\
+5 & 22 & 0.4415226 & 0.97978 & 2.207613 & 2.105\\
+6 & 20 & 0.3586702 & 0.78394 & 2.152021 & 1.029\\
+7 & 18 & 0.3097448 & 0.67536 & 2.168214 & 2.194\\
+8 & 17 & 0.2686102 & 0.58377 & 2.148882 & 1.629\\
+9 & 16 & 0.2383915 & 0.51638 & 2.145523 & 1.789\\
+10 & 15 & 0.2135690 & 0.46097 & 2.135690 & 1.226\\
+12 & 14 & 0.1776579 & 0.38312 & 2.131895 & 1.219\\
+16 & 12 & 0.1330878 & 0.28641 & 2.129405 & 1.53\\
+20 & 11 & 0.1063081 & 0.22832 & 2.126163 & 1.09\\
+32 & 9 & 0.0664087 & 0.14259 & 2.125079 & 1.69\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The last column of Table~\ref{tab:mu} stays bounded, with an oscillation according to the parity of $q$ (already visible in $q\,p_2(q)=\lceil q^2/2\rceil/q^2=\frac12+\frac{[q\text{ odd}]}{2q^2}$); this is the evidence for the first part of Conjecture~\ref{conj:rate2}.
+
+\subsection{Simulation}
+We simulated $Z_n$ with a two-modulus zero test: all entries are computed modulo $2^{64}$ and modulo $2^{61}-1$, and an entry is counted as zero if it vanishes modulo both. This is not exact: a nonzero entry divisible by $2^{64}(2^{61}-1)$ is miscounted, and such entries exist (for $q=4$ the periodic word $3,0,1,0,3,0,1,0,\dots$ has $\Delta^{244}_0=2^{244}-2^{122}$). For random words such coincidences should be extremely rare, and the comparison with the exact means below is consistent with this. The sample means agree with the exact values of $\E Z_n=\sum_{k<n}(n-k)p_k(q)$ within two standard errors (at most $1.91$) in all $15$ cases $q\in\{2,3,4\}$, $n\in\{250,\dots,4000\}$. The sample skewness of $Z_n$ decreases with $n$, which is consistent with Theorem~\ref{thm:lln}(3). Table~\ref{tab:var} gives the estimated $\sigma_q^2$.
+
+\begin{table}[ht]
+\caption{Estimates of $\sigma_q^2$. For each $(q,n)$ we compute $v_n=\widehat{\Var}(Z_n)/n$ from all samples; for $q\le10$ the table gives the unweighted mean of $v_{1000},v_{2000},v_{4000}$ (with $3.2\cdot10^5$, $8\cdot10^4$, $2\cdot10^4$ samples), and for $q\ge20$ it gives $v_{2000}$ ($3.6\cdot10^5$ samples). Relative standard errors, estimated from fourth moments, are about $0.4\%$ for $q\le10$ and $0.25\%$ for $q\ge20$.}\label{tab:var}
+\begin{tabular}{rcccc}
+\toprule
+$q$ & $\sigma_q^2$ & $q\sigma_q^2$ & $\sigma_q^2/\mu_q$ & $q(\sigma_q^2/\mu_q-1)$\\
+\midrule
+2 & 5.68 & 11.36 & 4.23 & 6.46\\
+3 & 1.737 & 5.21 & 2.16 & 3.47\\
+4 & 1.033 & 4.13 & 1.85 & 3.42\\
+10 & 0.2796 & 2.796 & 1.309 & 3.09\\
+20 & 0.1223 & 2.447 & 1.152 & 3.04\\
+50 & 0.04500 & 2.250 & 1.060 & 2.98\\
+100 & 0.02188 & 2.188 & 1.030 & 3.02\\
+1000 & 0.002131 & 2.131 & 1.004 & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $q\ge 20$ we used $\mu_q\approx(1+\Lambda)/q$ in the last two columns. The column $q\sigma_q^2$ illustrates Theorem~\ref{thm:large}, and the last column the second part of Conjecture~\ref{conj:rate2}.
+
+\subsection{Exponential rates and prime orders}
+For $q=2$ and odd $k\le49$, $N_k(2)/2^{(k+1)/2}\in[1,1.125]$; for $q=3$ and odd $k\le31$, $N_k(3)/3^{(k+1)/2}\in[1,3.62]$, and for even $k\le30$ the ratio to the bound of Proposition~\ref{prop:sym} lies in $[1,3.03]$. Thus, for $q=2$ and odd $k$, and for $q=3$ and all $k$, the symmetric windows account for at least $27\%$ of the solutions in all computed cases (the minimum is $59049$ of the $213561$ solutions for $q=3$, $k=19$), in agreement with Conjecture~\ref{conj:rate}. For $q=2$ and even $k$ the sporadic solutions can dominate (e.g. $N_{48}(2)=4098$, of which only $2$ are constant words). For $q\ge5$ the ratio to $q^{(k+1)/2}$ grows quickly, while $q\,p_k(q)/f_k$ stays close to $1$ except at prime orders (Table~\ref{tab:prime}), in agreement with the heuristic of the generic regime and with Proposition~\ref{prop:prime}.
+
+\begin{table}[ht]
+\caption{$q\,p_k(q)/f_k$ for some $q$ and $k$. Prime orders are marked with $^*$; for $k=p>q$ Proposition~\ref{prop:prime} predicts a ratio of about $p/q$ in the generic regime.}\label{tab:prime}
+\begin{tabular}{rcccccccc}
+\toprule
+$q\backslash k$ & 10 & 11$^*$ & 12 & 13$^*$ & 14 & 15 & 16 & 17$^*$\\
+\midrule
+4 & 0.765 & 3.167 & 1.527 & 4.062 & 2.010 & 1.775 & 0.602 & 4.731\\
+5 & 1.085 & 2.276 & 1.627 & 2.752 & 1.727 & 1.173 & 1.264 & 3.625\\
+6 & 1.020 & 1.874 & 1.239 & 2.234 & 1.326 & 1.049 & 0.966 & 2.880\\
+8 & 1.007 & 1.388 & 1.039 & 1.661 & 1.157 & 1.016 & 1.005 & 2.140\\
+10 & 1.005 & 1.105 & 1.006 & 1.307 & 1.034 & 1.006 & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Prove Conjecture~\ref{conj:rate}. Even the weaker statement $-\log_qp_k(q)\ge(\frac12-o(1))k$ along odd $k$ for $q\le3$ would be new; for $q=2$ it says that the number of solutions of the bisection problem is $2^{(k+1)/2+o(k)}$ for odd $k$.
+\item For $q=2$ and even $k$, determine the growth of $N_k(2)$. Here Proposition~\ref{prop:sym} only gives the two constant words, while sporadic solutions occur (e.g. $N_{48}(2)=4098$); compare with the conjectures of \cite{I}.
+\item Prove Conjecture~\ref{conj:rate2} and identify $\tau$. The second-order term of $q\mu_q$ should be computable from the Ehrhart quasi-polynomials $N_k(q)$, whose second coefficient we expect to vanish.
+\item Is $\sigma_q^2>0$ for every $q\ge2$? Theorem~\ref{thm:large} gives it for large $q$; Table~\ref{tab:var} provides numerical evidence for $q\le4$.
+\item Interpolate between the two regimes: for words of length $n$ over an alphabet of size $q=q(n)$, describe the transition from the Gaussian behaviour of Theorem~\ref{thm:lln} to the Poisson behaviour with mean $1+\Lambda$ obtained when $q=n$.
+\end{enumerate}
+
+\section*{Data and code}
+The programs (meet-in-the-middle counter \texttt{pk.c}, simulator \texttt{simq.c}) and the data (all values $N_k(q)$ above, raw simulation output) are available from the author.
+
+\begin{thebibliography}{9}
+\bibitem{Bil} P.~Billingsley, \emph{Convergence of Probability Measures}, 2nd ed., Wiley, New York, 1999.
+\bibitem{Erdos} P.~Erd\H{o}s, On a lemma of Littlewood and Offord, \emph{Bull. Amer. Math. Soc.} \textbf{51} (1945), 898--902.
+\bibitem{HR} W.~Hoeffding and H.~Robbins, The central limit theorem for dependent random variables, \emph{Duke Math. J.} \textbf{15} (1948), 773--780.
+\bibitem{I} E.~J.~Ionascu, A variation on bisecting the binomial coefficients, arXiv:1712.01243, 2018.
+\bibitem{IMS} E.~J.~Ionascu, T.~Martinsen and P.~St\u{a}nic\u{a}, Bisecting binomial coefficients, arXiv:1610.02063, 2016.
+\bibitem{OEIS} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, sequences A200147, A200148 and A200154 (R.~H.~Hardin), \url{https://oeis.org}.
+\bibitem{P} E.~A.~Pupaza Mateica, Zeros in the difference table of a random permutation: a Poisson limit theorem, preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24572571}.
+\end{thebibliography}
+
+\end{document}
